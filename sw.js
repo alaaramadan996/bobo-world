@@ -1,7 +1,7 @@
 'use strict';
 // The build provides a fresh cache name whenever any game resource changes.
 const prefix='bobo-world:'+self.registration.scope+':';
-const cacheName=prefix+'aff5c1f5a03436547192e37b5b88bda9194307f599492aaf5863f932c6932f65';
+const cacheName=prefix+'fb9c5060065bac59730c51eeacab583b0920869e776fdb8c261a8ed3ad1d3838';
 const files=['index.html','bobo.js','lulu.js','leo.js','mama.js','manifest.webmanifest','bobo-192.png','bobo-512.png']
   .map(file=>new URL(file,self.registration.scope).href);
 
@@ -17,6 +17,11 @@ self.addEventListener('activate',event=>{
     const stale=(await caches.keys()).filter(key=>key.startsWith(prefix)&&key!==cacheName);
     await Promise.all(stale.map(key=>caches.delete(key)));
     await self.clients.claim();
+    // Refresh pages still showing the previous version. This is not awaited,
+    // because the reload itself waits for this step to finish.
+    if(!stale.length)return;
+    const pages=await self.clients.matchAll({type:'window'});
+    pages.forEach(page=>page.navigate(page.url).catch(()=>{}));
   })());
 });
 self.addEventListener('fetch',event=>{
