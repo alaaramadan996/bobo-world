@@ -20,5 +20,12 @@
       "sizes": "512x512",
       "type": "image/png"
     }
+  ],
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://alaaramadan996.github.io/bobo-world/manifest.webmanifest",
+      "id": "https://alaaramadan996.github.io/bobo-world/"
+    }
   ]
 }

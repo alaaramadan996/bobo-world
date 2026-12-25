@@ -1,7 +1,7 @@
 'use strict';
 // The build provides a fresh cache name whenever any game resource changes.
 const prefix='bobo-world:'+self.registration.scope+':';
-const cacheName=prefix+'3942abf1a2ec8d04eeef414e15adb73f32fbfaf03bc8ea805af865038354d988';
+const cacheName=prefix+'8fdcb835d35d6be84cdb4c9a1001bdf8dad8d423b87be96cb80913df3a071fd6';
 const files=['index.html','bobo.js','lulu.js','leo.js','mama.js','manifest.webmanifest','bobo-192.png','bobo-512.png']
   .map(file=>new URL(file,self.registration.scope).href);
 
